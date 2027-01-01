@@ -209,3 +209,5 @@ figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
 .freezer-photo{margin:1rem 0 0}
 .freezer-photo img{width:100%;height:auto;display:block;border-radius:12px}
 .freezer-photo figcaption{font-size:.9rem;opacity:.8;margin-top:.4rem}
+
+.story picture img.show-full { aspect-ratio: auto; height: auto; object-fit: contain; }
