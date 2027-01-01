@@ -205,3 +205,7 @@ figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
 .freezer-grid img{width:100%;height:auto;display:block}
 .freezer-grid figcaption{padding:.6rem .8rem;font-size:.95rem}
 .small-note{font-size:.85rem;opacity:.75;margin-top:0}
+
+.freezer-photo{margin:1rem 0 0}
+.freezer-photo img{width:100%;height:auto;display:block;border-radius:12px}
+.freezer-photo figcaption{font-size:.9rem;opacity:.8;margin-top:.4rem}
