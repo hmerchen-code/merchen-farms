@@ -263,10 +263,10 @@
         <p style="margin:.6rem 0 0">Email: <a href="mailto:caseymerchen@gmail.com">caseymerchen&#64;gmail.com</a></p>
       </div>
     </div>
-    <form class="form-card" action="https://formsubmit.co/caseymerchen&#64;gmail.com" method="POST">
+    <form class="form-card" id="reserve-form" action="https://formsubmit.co/caseymerchen&#64;gmail.com" method="POST">
       <input type="hidden" name="_subject" value="Merchen Farms beef reservation request">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://hmerchen-code.github.io/merchen-farms/thanks.html">
+      <input type="hidden" name="_next" value="http://merchenfarms.com/thanks.html">
       <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="form-row">
@@ -311,6 +311,10 @@
       <textarea id="notes" name="notes" rows="4" placeholder="Questions, cut preferences, or anything else we should know"></textarea>
 
       <button class="btn btn-primary" type="submit">Send reservation request</button>
+      <div id="form-fallback" hidden style="margin-top:1rem">
+        <p><strong>Our form service isn't answering right now.</strong> Tap below to send the same request by text or email instead.</p>
+        <p><a class="btn btn-primary" id="fb-sms" href="#">Text it to (405) 760-1200</a> <a class="btn" id="fb-mail" href="#">Email it to us</a></p>
+      </div>
       <p class="fine" style="margin:.8rem 0 0">We'll only use your info to get back to you about your beef.</p>
     </form>
   </div>
@@ -481,6 +485,27 @@
   });
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('reserve-form'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f), btn=f.querySelector('button[type=submit]');
+    var msg='Beef reservation request\nName: '+(d.get('name')||'')+'\nPhone: '+(d.get('phone')||'')+'\nEmail: '+(d.get('email')||'')+'\nShare: '+(d.get('share_size')||'')+'\nMonth: '+(d.get('preferred_month')||'')+'\nNotes: '+(d.get('notes')||'');
+    function fallback(){
+      document.getElementById('fb-sms').href='sms:+14057601200?&body='+encodeURIComponent(msg);
+      document.getElementById('fb-mail').href='mailto:caseymerchen@gmail.com?subject='+encodeURIComponent('Merchen Farms beef reservation request')+'&body='+encodeURIComponent(msg);
+      document.getElementById('form-fallback').hidden=false; btn.disabled=false; btn.textContent='Send reservation request';
+    }
+    btn.disabled=true; btn.textContent='Sending...';
+    var ctl=new AbortController(); var t=setTimeout(function(){ctl.abort();},10000);
+    var body={}; d.forEach(function(v,k){body[k]=v;});
+    fetch('https://formsubmit.co/ajax/caseymerchen@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal})
+      .then(function(r){return r.json();}).then(function(j){clearTimeout(t); if(j && (j.success===true||j.success==='true')){location.href='thanks.html';} else {fallback();}})
+      .catch(function(){clearTimeout(t); fallback();});
   });
 })();
 </script>
