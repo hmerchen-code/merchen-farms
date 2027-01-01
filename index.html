@@ -263,11 +263,12 @@
         <p style="margin:.6rem 0 0">Email: <a href="mailto:caseymerchen@gmail.com">caseymerchen&#64;gmail.com</a></p>
       </div>
     </div>
-    <form class="form-card" id="reserve-form" action="https://formsubmit.co/caseymerchen&#64;gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Merchen Farms beef reservation request">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://merchenfarms.com/thanks.html">
-      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <form class="form-card" id="reserve-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="74b17605-3003-449b-abd1-0a05c21ad5e4">
+      <input type="hidden" name="subject" value="Merchen Farms beef reservation request">
+      <input type="hidden" name="from_name" value="Merchen Farms website">
+      <input type="hidden" name="redirect" value="https://merchenfarms.com/thanks.html">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="form-row">
         <div>
@@ -502,8 +503,8 @@
     }
     btn.disabled=true; btn.textContent='Sending...';
     var ctl=new AbortController(); var t=setTimeout(function(){ctl.abort();},10000);
-    var body={}; d.forEach(function(v,k){body[k]=v;});
-    fetch('https://formsubmit.co/ajax/caseymerchen@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal})
+    var body={}; d.forEach(function(v,k){body[k]=v;}); if(body.botcheck){return;} delete body.redirect;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal})
       .then(function(r){return r.json();}).then(function(j){clearTimeout(t); if(j && (j.success===true||j.success==='true')){location.href='thanks.html';} else {fallback();}})
       .catch(function(){clearTimeout(t); fallback();});
   });
